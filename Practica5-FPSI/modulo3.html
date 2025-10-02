@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Módulo 3 - Pagos y Facturación</title>
+  <link rel="stylesheet" href="styles/modulo3.css">
+</head>
+<body>
+  <header>
+    <div><strong>LOGO</strong></div>
+    <nav>
+      <button>Inicio</button>
+      <button>Registro de Pacientes</button>
+      <button>Citas</button>
+      <button>Pagos y Facturación</button>
+      <button>Salir</button>
+      <input type="text" placeholder="Buscar...">
+    </nav>
+  </header>
+
+  <div class="contenedor">
+    <!-- Formulario de pago -->
+    <div class="formulario">
+      <h2>Pago con Tarjeta</h2>
+      <form id="pagoForm">
+        <input type="text" id="dni" placeholder="DNI del Paciente" required>
+        <input type="text" id="titular" placeholder="Titular de la tarjeta" required>
+        <input type="text" id="tarjeta" placeholder="Número de tarjeta (16 dígitos)" required>
+        <input type="month" id="fecha" required>
+        <input type="text" id="cvv" placeholder="CVV (3 dígitos)" required>
+        <input type="number" id="monto" placeholder="Monto" required>
+        <input type="text" id="concepto" placeholder="Concepto (consulta/examen)" required>
+        <button type="submit">REALIZAR PAGO</button>
+      </form>
+      <p id="mensaje"></p>
+      <button onclick="agregarTarea()">➕ Añadir Tarea</button>
+    </div>
+
+    <!-- Historial de pagos -->
+    <div class="historial">
+      <h2>Historial de Pagos</h2>
+      <ul id="listaPagos"></ul>
+    </div>
+  </div>
+
+  <script src="scripts/modulo3.js"></script>
+</body>
+</html>

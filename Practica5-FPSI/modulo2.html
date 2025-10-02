@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Módulo Citas - Clínica</title>
+  <link rel="stylesheet" href="styles/modulo2.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <ul class="nav-links" id="menu">
+      <li><a href="#" onclick="showSection('agenda')">Agenda</a></li>
+      <li><a href="#" onclick="showSection('form')">Nueva Cita</a></li>
+      <li><a href="#" onclick="showSection('lista')">Listado</a></li>
+    </ul>
+  </nav>
+
+  <header><h1>Módulo de Citas - Clínica</h1></header>
+
+  <!-- FORMULARIO CITAS -->
+  <section id="form" class="section">
+    <h2>Agendar Cita</h2>
+    <form id="formCita">
+      <label>Paciente (DNI o Nombre):
+        <input id="paciente" required>
+      </label>
+
+      <label>Especialista:
+        <select id="especialista">
+          <option value="dr_juan">Dr. Juan (Medicina General)</option>
+          <option value="dra_maria">Dra. María (Pediatría)</option>
+          <option value="dr_ana">Dr. Ana (Ginecología)</option>
+        </select>
+      </label>
+
+      <label>Fecha:
+        <input type="date" id="fecha" required>
+      </label>
+
+      <label>Hora:
+        <input type="time" id="hora" required>
+      </label>
+
+      <label>Motivo:
+        <input id="motivo">
+      </label>
+
+      <div class="form-row">
+        <button type="submit">Agendar</button>
+        <button type="button" id="btnClear" onclick="document.getElementById('formCita').reset()">Limpiar</button>
+      </div>
+      <div id="formMsg" class="msg"></div>
+    </form>
+  </section>
+
+  <!-- AGENDA (vista por día/especialista) -->
+  <section id="agenda" class="section" style="display:none;">
+    <h2>Agenda</h2>
+    <label>Seleccionar fecha: <input type="date" id="agendaFecha" onchange="renderAgenda()"></label>
+    <label>Especialista:
+      <select id="agendaEspecialista" onchange="renderAgenda()">
+        <option value="dr_juan">Dr. Juan</option>
+        <option value="dra_maria">Dra. María</option>
+        <option value="dr_ana">Dr. Ana</option>
+      </select>
+    </label>
+
+    <div id="agendaGrid" class="agenda-grid"></div>
+  </section>
+
+  <!-- LISTADO / Gestión de estados / Reprogramar -->
+  <section id="lista" class="section" style="display:none;">
+    <h2>Listado de Citas</h2>
+    <table id="tablaCitas">
+      <thead>
+        <tr>
+          <th>ID</th><th>Paciente</th><th>Esp.</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <script src="scripts/modulo2.js"></script>
+</body>
+</html>

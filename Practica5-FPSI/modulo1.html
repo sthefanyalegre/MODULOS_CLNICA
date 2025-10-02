@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles/modulo1.css">
+  <title>Registro de Pacientes</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <ul class="nav-links" id="menu">
+      <li><a href="#" onclick="mostrarSeccion('busqueda')">Búsqueda</a></li>
+      <li><a href="#" onclick="mostrarSeccion('historial')">Historial</a></li>
+    </ul>
+  </nav>
+
+  <h1>Registro de Pacientes</h1>
+  <form id="formRegistro">
+    <label>DNI:
+      <input type="text" id="dni" maxlength="8" required>
+      <div class="error" id="errorDni"></div>
+    </label>
+
+    <label>Nombres:
+      <input type="text" id="nombres" required>
+      <div class="error" id="errorNombres"></div>
+    </label>
+
+    <label>Apellidos:
+      <input type="text" id="apellidos" required>
+      <div class="error" id="errorApellidos"></div>
+    </label>
+
+    <label>Teléfono:
+      <input type="text" id="telefono" maxlength="9" required>
+      <div class="error" id="errorTelefono"></div>
+    </label>
+
+    <label>Correo Electrónico:
+      <input type="email" id="correo" required>
+      <div class="error" id="errorCorreo"></div>
+    </label>
+
+    <label>Fecha de Nacimiento:
+      <input type="date" id="fechaNacimiento" required>
+      <div class="error" id="errorFecha"></div>
+    </label>
+
+    <button type="submit">REGISTRAR</button>
+  </form>
+
+  <!-- SECCIÓN BÚSQUEDA -->
+  <section id="busqueda" style="display:none;">
+    <h2>Buscar Paciente</h2>
+    <div class="buscador">
+      <input type="text" id="buscar" placeholder="Buscar por DNI o Nombre...">
+      <button onclick="buscarPaciente()">Buscar</button>
+    </div>
+  </section>
+
+  <!-- SECCIÓN HISTORIAL -->
+  <section id="historial" style="display:none;">
+    <h2>Historial de Registros</h2>
+    <table id="tablaPacientes">
+      <thead>
+        <tr>
+          <th>DNI</th>
+          <th>Nombres</th>
+          <th>Apellidos</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th>Fecha Nac.</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Script -->
+  <script src="scripts/modulo1.js"></script>
+</body>
+</html>

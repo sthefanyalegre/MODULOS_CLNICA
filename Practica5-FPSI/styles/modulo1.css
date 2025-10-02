@@ -1,0 +1,97 @@
+body { 
+    font-family: Arial, sans-serif; 
+    margin: 40px; 
+}
+
+h1, h2 { 
+    text-align: center; 
+}
+
+form, .buscador, .historial { 
+    max-width: 500px; 
+    margin: auto; 
+}
+
+label { 
+    display: block; 
+    margin-top: 15px;
+}
+
+input, select, button {
+    width: 100%; 
+    padding: 8px; 
+    margin-top: 5px;
+    border: 1px solid #ccc; 
+    border-radius: 4px;
+}
+
+.error {
+    color: red; 
+    font-size: 0.9em;
+}
+
+button {
+    background: black; 
+    color: white; 
+    font-weight: bold;
+    margin-top: 20px; 
+    cursor: pointer;
+}
+
+button:hover { 
+    background: #333; 
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 20px; 
+}
+
+th, td { 
+    border: 1px solid #ddd; 
+    padding: 8px; 
+    text-align: center; 
+}
+
+th { 
+    background: #f4f4f4; 
+}
+/* Navbar */
+.navbar {
+  background: #f4f4f4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+.menu-toggle {
+  font-size: 24px;
+  cursor: pointer;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+.nav-links li a {
+  text-decoration: none;
+  font-weight: bold;
+  color: black;
+}
+.nav-links li a:hover {
+  color: darkblue;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: #eee;
+    padding: 10px;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+}
